@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend Engineering &amp; Cloud Systems Trainer</title>
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --accent: #0969da;
+    --border: #d0d7de;
+    --code-bg: #f3f4f6;
+    --card: #ffffff;
+    --ok: #1a7f37;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  header.site {
+    background: #0d1117;
+    color: #f0f6fc;
+    padding: 2.5rem 1.5rem;
+    border-bottom: 4px solid var(--accent);
+  }
+  header.site h1 { margin: 0 0 .4rem; font-size: 1.9rem; }
+  header.site p { margin: .2rem 0; color: #c9d1d9; max-width: 70ch; }
+  .layout { display: flex; gap: 2rem; align-items: flex-start; max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+  nav.toc {
+    position: sticky; top: 1rem;
+    flex: 0 0 250px;
+    font-size: .9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    padding: 1rem 1.2rem;
+    max-height: 90vh; overflow-y: auto;
+  }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: .8rem 0 .4rem; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0 0 .6rem; }
+  nav.toc li { margin: .2rem 0; }
+  nav.toc a { color: var(--fg); text-decoration: none; display: block; padding: .1rem .3rem; border-radius: 4px; }
+  nav.toc a:hover { background: var(--code-bg); color: var(--accent); }
+  main { flex: 1 1 auto; min-width: 0; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem 1.6rem; margin-bottom: 1.5rem; }
+  section > h2 { margin-top: 0; border-bottom: 2px solid var(--border); padding-bottom: .4rem; }
+  article { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px dashed var(--border); }
+  article:first-of-type { border-top: none; }
+  h3 { color: var(--accent); margin-bottom: .3rem; }
+  h4 { margin-bottom: .2rem; color: var(--muted); text-transform: uppercase; font-size: .78rem; letter-spacing: .05em; }
+  code { background: var(--code-bg); padding: .12em .4em; border-radius: 4px; font-size: .88em; }
+  pre { background: var(--code-bg); padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: .85rem; }
+  table { border-collapse: collapse; width: 100%; margin: .8rem 0; font-size: .9rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  .module-meta { display: inline-block; background: var(--code-bg); border-radius: 12px; padding: .1rem .7rem; font-size: .78rem; color: var(--muted); margin-bottom: .5rem; }
+  .goal { font-style: italic; color: var(--muted); }
+  .practice { background: #f6f8fa; border-left: 4px solid var(--accent); padding: .8rem 1rem; border-radius: 0 6px 6px 0; margin: .8rem 0; }
+  .practice h4 { color: var(--accent); }
+  ul.reading li { margin: .25rem 0; }
+  footer.site { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem; border-top: 1px solid var(--border); }
+  a { color: var(--accent); }
+  .pill { font-size: .7rem; background: var(--accent); color: #fff; padding: .05rem .5rem; border-radius: 10px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <h1>Backend Engineering &amp; Cloud Systems Trainer</h1>
+  <p>An iterative, production-focused curriculum to grow a senior software engineer into a
+     Staff-level Backend / Cloud / Platform Engineer.</p>
+  <p>Each module: theory to read &rarr; concepts to master &rarr; a production-shaped practice project &rarr; review against concrete acceptance criteria.</p>
+</header>
+
+<div class="layout">
+
+<nav class="toc">
+  <h2>Overview</h2>
+  <ul>
+    <li><a href="#about">About this program</a></li>
+    <li><a href="#profile">Learner profile &amp; target</a></li>
+    <li><a href="#repo">Repository structure</a></li>
+    <li><a href="#stack">Technology stack</a></li>
+    <li><a href="#rubric">Evaluation rubric</a></li>
+    <li><a href="#how-eval">How Claude evaluates</a></li>
+  </ul>
+  <h2>Modules</h2>
+  <ul>
+    <li><a href="#m0">0 · Assessment &amp; Environment</a></li>
+    <li><a href="#m1">1 · Networking</a></li>
+    <li><a href="#m2">2 · Linux Internals</a></li>
+    <li><a href="#m3">3 · Databases</a></li>
+    <li><a href="#m4">4 · Distributed Systems</a></li>
+    <li><a href="#m5">5 · Event-Driven Systems</a></li>
+    <li><a href="#m6">6 · Cloud Engineering</a></li>
+    <li><a href="#m7">7 · Kubernetes</a></li>
+    <li><a href="#m8">8 · Reliability Engineering</a></li>
+    <li><a href="#m9">9 · Observability</a></li>
+    <li><a href="#m10">10 · Security Engineering</a></li>
+    <li><a href="#m11">11 · Data Engineering</a></li>
+    <li><a href="#m12">12 · System Design</a></li>
+    <li><a href="#m13">13 · Platform Engineering</a></li>
+    <li><a href="#m14">14 · AI Infrastructure</a></li>
+    <li><a href="#m15">15 · Staff Engineer Track</a></li>
+    <li><a href="#capstone">🏁 Final Capstone</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="about">
+    <h2>About this program</h2>
+    <p>This is a <strong>Backend Engineering + Cloud Systems Trainer</strong>. The goal is to make you
+       capable of designing, building, deploying, scaling, securing, and operating production systems at
+       <strong>Staff Engineer level</strong>. The program prioritizes practical engineering over academic
+       theory and connects every concept to real production systems.</p>
+    <h4>Operating rules</h4>
+    <ul>
+      <li>Teaching is <strong>iterative</strong> — one module at a time. The trainer will not advance to the next module until you say <code>continue</code>.</li>
+      <li>Before each module the trainer prints the goal, the doc it produces, the practice project, and the acceptance summary, then waits for <code>start module</code>.</li>
+      <li>Every module pairs <em>theory to read</em> (in this document) with a <em>practice project</em> (in <code>projects/module-XX-name/</code>).</li>
+      <li>Each practice project folder contains a project <code>README.md</code>, an <code>ACCEPTANCE.md</code>, and a <code>CLAUDE.md</code> with assessment instructions.</li>
+      <li>The trainer challenges assumptions and reviews code, architecture, and design docs honestly.</li>
+    </ul>
+  </section>
+
+  <section id="profile">
+    <h2>Learner profile &amp; final target</h2>
+    <h4>Learner profile</h4>
+    <ul>
+      <li>Strong Python developer (Django, FastAPI, PostgreSQL).</li>
+      <li>Working experience with AWS and Docker.</li>
+      <li>Familiar with Kubernetes, not yet an expert.</li>
+      <li>Comfortable with deep technical explanations.</li>
+    </ul>
+    <h4>Final skill target</h4>
+    <p>Independently own the architecture and operation of a realistic cloud platform: design for scale and
+       failure, deploy via IaC on Kubernetes, instrument full observability, run incident response, plan
+       capacity and disaster recovery, reason about cost, and write the RFCs/ADRs that justify the decisions.</p>
+  </section>
+
+  <section id="repo">
+    <h2>Repository structure</h2>
+<pre>/backend-engineering-lab
+  /services        FastAPI services and workers
+  /infra           shared infrastructure config
+  /kubernetes      k8s manifests / Helm / ArgoCD
+  /terraform       IaC (Terraform / OpenTofu)
+  /docs            design docs + this HTML roadmap
+  /monitoring      prometheus, grafana, otel-collector
+  /load-tests      load and stress testing
+  /experiments     scratch / benchmarks
+  /tests           unit + integration tests
+  /design-docs     RFCs, ADRs, architecture notes
+
+/projects          per-module practice projects
+  /module-00-assessment-environment
+    README.md       what you build + why
+    ACCEPTANCE.md   concrete, verifiable acceptance criteria
+    CLAUDE.md       how Claude assesses your submission
+  /module-01-networking
+  ...</pre>
+  </section>
+
+  <section id="stack">
+    <h2>Technology stack</h2>
+    <p>Python · FastAPI · PostgreSQL · Redis · Kafka · Docker · Kubernetes ·
+       Terraform / OpenTofu · AWS · OpenTelemetry · Prometheus · Grafana ·
+       GitHub Actions / GitLab CI.</p>
+  </section>
+
+  <section id="rubric">
+    <h2>Global evaluation rubric</h2>
+    <p>Every module submission is graded against six categories. A module is <strong>accepted</strong> only
+       when all categories pass.</p>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>What Claude checks</th><th>Pass condition</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Correctness</td><td>Does the implementation satisfy the functional requirements?</td><td>All required flows work and tests pass.</td></tr>
+        <tr><td>Architecture</td><td>Is the system decomposed cleanly?</td><td>Clear boundaries between API, domain, infrastructure, and configuration.</td></tr>
+        <tr><td>Reliability</td><td>Does the system handle expected failures?</td><td>Retries, timeouts, health checks, and failure behavior are documented.</td></tr>
+        <tr><td>Observability</td><td>Are logs, metrics, and traces usable?</td><td>A developer can debug a failed request from logs/metrics/traces.</td></tr>
+        <tr><td>Security</td><td>Are secrets, auth, validation, and dependencies handled safely?</td><td>No hardcoded secrets, inputs validated, dependencies pinned/scanned.</td></tr>
+        <tr><td>Documentation</td><td>Can another engineer run and understand the project?</td><td>README, design notes, and runbook are complete.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="how-eval">
+    <h2>How Claude evaluates your submissions</h2>
+    <ol>
+      <li><strong>Read the contract first.</strong> Open the module's <code>ACCEPTANCE.md</code> and <code>CLAUDE.md</code> before looking at your code.</li>
+      <li><strong>Run it mentally / actually.</strong> Verify the service starts with one command, tests pass, and health/readiness behave under dependency failure.</li>
+      <li><strong>Probe the failure modes</strong> listed in the module — not just the happy path.</li>
+      <li><strong>Grade each rubric category</strong> Pass / Needs-work with specific evidence and file references.</li>
+      <li><strong>Challenge assumptions</strong> with Staff-level questions; require you to defend tradeoffs.</li>
+      <li><strong>Record</strong> outcome in <code>docs/progress.md</code> and update <code>docs/project-context.md</code>. Module advances only on your explicit <code>continue</code>.</li>
+    </ol>
+  </section>
+
+  <!-- ===================== MODULES ===================== -->
+
+  <section id="m0">
+    <h2>Module 0 — Assessment &amp; Environment</h2>
+    <span class="module-meta">projects/module-00-assessment-environment</span>
+    <p class="goal">Goal: baseline your real level across 10 domains and build the production-shaped starter
+       service that becomes the spine of every later module.</p>
+
+    <article>
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Have a calibrated map of strengths/gaps across Linux, networking, Python, SQL, AWS, Docker, k8s, distributed systems, security, and system design.</li>
+        <li>Stand up FastAPI + Postgres + Redis in Docker Compose with structured logging, health/readiness, and a metrics endpoint.</li>
+        <li>Wire the observability triad: OpenTelemetry traces, Prometheus metrics, a provisioned Grafana dashboard.</li>
+        <li>Explain <em>why</em> each operational contract exists and what breaks without it.</li>
+      </ul>
+
+      <h4>Theory to read</h4>
+      <ul>
+        <li>Liveness vs readiness vs startup probes — the orchestrator contract and the outage from conflating them.</li>
+        <li>Prometheus metric types: counter, gauge, histogram, summary; pull vs push model.</li>
+        <li>RED method (Rate, Errors, Duration) and USE method (Utilization, Saturation, Errors).</li>
+        <li>Distributed tracing model: trace, span, span context propagation; log↔trace correlation via <code>trace_id</code>.</li>
+        <li>Connection pooling (Postgres/Redis) as a finite contended resource; the latency-cliff failure mode.</li>
+      </ul>
+
+      <h4>Concepts to understand</h4>
+      <ul>
+        <li>ASGI lifecycle (<code>lifespan</code>), async vs sync stack tradeoffs.</li>
+        <li>Why <code>/metrics</code>, <code>/healthz</code>, debug endpoints must be access-controlled.</li>
+        <li>Gunicorn multiprocess metrics aggregation gotchas.</li>
+      </ul>
+    </article>
+
+    <article>
+      <div class="practice">
+        <h4>Practice project — Production-ready starter service</h4>
+        <p><strong>What:</strong> A FastAPI service with one Postgres-backed CRUD resource and one Redis-backed
+           endpoint, run via Docker Compose alongside Prometheus, Grafana, and an OTel Collector.</p>
+        <p><strong>Why it matters:</strong> the "starter service" encodes the operational contracts (health,
+           logs, metrics, traces) that every production system depends on. It is the foundation the whole
+           course builds on.</p>
+        <p><strong>Production problem simulated:</strong> a service that must be safely orchestrated, observed,
+           and debugged in a multi-instance deployment.</p>
+        <p><strong>Deliverable:</strong> <code>docker compose up</code> brings up all services green; killing
+           Postgres flips <code>/readyz</code> to 503 while <code>/healthz</code> stays 200; a request emits a
+           correlated log line and trace; Grafana shows RED from real traffic.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Google SRE Book — "Monitoring Distributed Systems" &amp; "The Four Golden Signals".</li>
+        <li>Tom Wilkie — "The RED Method"; Brendan Gregg — "The USE Method".</li>
+        <li>OpenTelemetry docs — Traces &amp; Python auto-instrumentation.</li>
+        <li>Prometheus docs — metric types &amp; exposition format.</li>
+        <li>Kubernetes docs — Liveness, Readiness &amp; Startup Probes.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m1">
+    <h2>Module 1 — Networking for Backend Engineers</h2>
+    <span class="module-meta">projects/module-01-networking</span>
+    <p class="goal">Goal: understand every protocol and hop between a browser and your backend, and debug them.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>OSI vs TCP/IP models; encapsulation across layers.</li>
+        <li>TCP internals: 3-way handshake, flow/congestion control, slow start, Nagle, TIME_WAIT; UDP contrast.</li>
+        <li>DNS resolution path; TLS 1.3 handshake, certificates, SNI, ALPN.</li>
+        <li>HTTP/1.1 vs HTTP/2 (multiplexing, HoL blocking) vs HTTP/3 / QUIC.</li>
+        <li>Reverse proxies, NAT, L4 vs L7 load balancers, CDNs, service meshes (sidecar model).</li>
+      </ul>
+      <h4>Concepts to understand</h4>
+      <ul>
+        <li>The full path: Browser &rarr; DNS &rarr; LB &rarr; Nginx &rarr; FastAPI &rarr; PostgreSQL, with every hop named.</li>
+        <li>Where latency and packet loss are introduced and observed.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Trace a request end to end</h4>
+        <p><strong>What:</strong> stand up Browser &rarr; Load Balancer &rarr; Nginx &rarr; FastAPI &rarr; PostgreSQL
+           and analyze the traffic flow. <strong>Why:</strong> backend incidents are frequently network incidents
+           in disguise. <strong>Deliverable:</strong> tcpdump/Wireshark captures of a TLS handshake and an HTTP/2
+           request, a latency budget per hop, and a TLS-debugging writeup.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>RFC 9293 (TCP), RFC 8446 (TLS 1.3), RFC 9110/9114 (HTTP semantics, HTTP/3).</li>
+        <li>Cloudflare engineering blog (TLS, QUIC, HTTP/3 series).</li>
+        <li>AWS networking whitepapers (VPC, ELB).</li>
+        <li>High Performance Browser Networking — Ilya Grigorik.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m2">
+    <h2>Module 2 — Linux Internals</h2>
+    <span class="module-meta">projects/module-02-linux-internals</span>
+    <p class="goal">Goal: understand processes, memory, sockets, and the primitives that make containers possible.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>Processes vs threads; scheduling, context switching, CPU affinity.</li>
+        <li>Virtual memory, paging, page cache, OOM killer.</li>
+        <li>File systems, file descriptors, sockets; the <code>epoll</code> event loop.</li>
+        <li>cgroups + namespaces = containers; how limits/isolation are enforced.</li>
+      </ul>
+      <h4>Concepts to understand</h4>
+      <ul>
+        <li>Why an async (epoll) server scales differently from threaded/multiprocess.</li>
+        <li>How container CPU/memory limits map to cgroup controllers.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Three servers, benchmarked</h4>
+        <p><strong>What:</strong> build a threaded, an async, and a multiprocess server; benchmark all three under
+           load. <strong>Why:</strong> concurrency model choice dominates tail latency and resource use.
+           <strong>Deliverable:</strong> benchmark report with throughput/latency curves and a <code>strace</code>/
+           <code>perf</code>/<code>lsof</code> analysis explaining the differences.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>The Linux Programming Interface — Michael Kerrisk.</li>
+        <li>Brendan Gregg — Systems Performance; perf/strace material.</li>
+        <li>"What every programmer should know about memory" — Ulrich Drepper.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m3">
+    <h2>Module 3 — Databases</h2>
+    <span class="module-meta">projects/module-03-databases</span>
+    <p class="goal">Goal: master relational internals, isolation, indexing, replication, and when to leave SQL.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>ACID; isolation levels and the anomalies each permits; MVCC.</li>
+        <li>Query planner, index types (B-tree, hash, GIN, BRIN), index-only scans.</li>
+        <li>Locks &amp; deadlocks; PostgreSQL WAL, vacuum/autovacuum, replication &amp; failover.</li>
+        <li>Partitioning vs sharding; CQRS storage implications.</li>
+        <li>NoSQL models: Redis, DynamoDB (single-table design), Cassandra (wide-column, quorums).</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Leaderboard + cache + analytics store</h4>
+        <p><strong>What:</strong> implement a Redis leaderboard, a cache-aside layer, and an analytics store;
+           benchmark alternatives and induce deadlocks, long transactions, and replication lag.
+           <strong>Why:</strong> data layer decisions are the hardest to reverse. <strong>Deliverable:</strong>
+           a multi-tenant SaaS database architecture writeup with benchmarks and failure analyses.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Designing Data-Intensive Applications — Kleppmann (Ch. 3, 5, 7).</li>
+        <li>PostgreSQL documentation — MVCC, WAL, VACUUM, replication.</li>
+        <li>"Use The Index, Luke" — Markus Winand.</li>
+        <li>AWS DynamoDB single-table design talks (Rick Houlihan).</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m4">
+    <h2>Module 4 — Distributed Systems</h2>
+    <span class="module-meta">projects/module-04-distributed-systems</span>
+    <p class="goal">Goal: reason about consistency, consensus, and partition behavior; build a distributed service.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>CAP and PACELC; consistency models (linearizable, causal, eventual).</li>
+        <li>Consensus: Raft &amp; Paxos; leader election, quorums, replication.</li>
+        <li>Sagas, CQRS, event sourcing; idempotency and exactly-once illusions.</li>
+        <li>Failure modes: node crash, network partition, split brain.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — URL shortener, single-node then distributed</h4>
+        <p><strong>What:</strong> build a single-node URL shortener, then a distributed version; inject crashes
+           and partitions. <strong>Why:</strong> it's the cleanest lens on replication and consistency tradeoffs.
+           <strong>Deliverable:</strong> a global URL-shortener architecture with a documented consistency model
+           and partition behavior.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Designing Data-Intensive Applications — Ch. 8, 9.</li>
+        <li>Distributed Systems — Maarten van Steen &amp; Tanenbaum (free PDF).</li>
+        <li>"In Search of an Understandable Consensus Algorithm" (Raft) — Ongaro &amp; Ousterhout.</li>
+        <li>Jepsen analyses (jepsen.io).</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m5">
+    <h2>Module 5 — Event-Driven Systems</h2>
+    <span class="module-meta">projects/module-05-event-driven-systems</span>
+    <p class="goal">Goal: design reliable async messaging with correct delivery, idempotency, and schema evolution.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>Kafka (topics, partitions, consumer groups, offsets) vs RabbitMQ vs SQS/SNS/PubSub.</li>
+        <li>Delivery semantics: at-least-once, at-most-once, "exactly-once" reality.</li>
+        <li>Idempotency, retries, backoff, dead-letter queues, poison messages, consumer lag.</li>
+        <li>Event contracts and schema evolution (Avro/Protobuf, schema registry).</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — E-commerce event flow</h4>
+        <p><strong>What:</strong> Order, Payment, and Notification services communicating over Kafka; handle
+           duplicates, poison messages, and lag. <strong>Why:</strong> async decoupling is how systems scale and
+           how they silently corrupt data when done wrong. <strong>Deliverable:</strong> an event-driven
+           e-commerce architecture with idempotency keys, DLQs, and a schema-evolution policy.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Designing Data-Intensive Applications — Ch. 11.</li>
+        <li>Kafka: The Definitive Guide — Confluent.</li>
+        <li>"Exactly-once semantics in Kafka" — Confluent engineering blog.</li>
+        <li>Enterprise Integration Patterns — Hohpe &amp; Woolf.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m6">
+    <h2>Module 6 — Cloud Engineering (AWS)</h2>
+    <span class="module-meta">projects/module-06-cloud-engineering</span>
+    <p class="goal">Goal: deploy the same app four ways and reason about cost, complexity, and operational burden.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>VPC (subnets, route tables, NAT, SGs vs NACLs), IAM (policies, roles, least privilege).</li>
+        <li>Compute: EC2, ECS, EKS, Lambda; RDS, DynamoDB, S3, ElastiCache.</li>
+        <li>Edge &amp; routing: CloudFront, Route53; EventBridge; Secrets Manager.</li>
+        <li>Well-Architected Framework pillars.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — One app, four deployments</h4>
+        <p><strong>What:</strong> deploy the starter service on EC2, ECS, EKS, and Lambda; compare cost,
+           complexity, performance, and ops burden. <strong>Why:</strong> "where should this run?" is a daily
+           Staff decision. <strong>Deliverable:</strong> a cloud-native SaaS architecture with a justified
+           compute-platform recommendation and cost model.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>AWS Well-Architected Framework.</li>
+        <li>AWS service docs (VPC, IAM, ECS/EKS, Lambda, RDS).</li>
+        <li>"How we built ..." AWS architecture blog case studies.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m7">
+    <h2>Module 7 — Kubernetes Deep Dive</h2>
+    <span class="module-meta">projects/module-07-kubernetes</span>
+    <p class="goal">Goal: run stateful + stateless workloads on k8s and debug failures at the control-plane level.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>Pods, Deployments, StatefulSets, Services, Ingress; the reconciliation loop.</li>
+        <li>Scheduler, kubelet, controllers, operators; CNI and CSI.</li>
+        <li>Packaging &amp; delivery: Helm, ArgoCD / GitOps.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — API + Worker + Redis + Postgres on k8s</h4>
+        <p><strong>What:</strong> deploy a full stack to Kubernetes and deliberately break it (crashloops,
+           pending pods, PVC issues). <strong>Why:</strong> k8s is the substrate for modern platforms.
+           <strong>Deliverable:</strong> a multi-environment Kubernetes platform with Helm/ArgoCD and a debugging
+           runbook.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Kubernetes Up &amp; Running — Burns, Beda, Hightower.</li>
+        <li>Kubernetes official docs (concepts, probes, scheduling).</li>
+        <li>"Kubernetes the Hard Way" — Kelsey Hightower.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m8">
+    <h2>Module 8 — Reliability Engineering</h2>
+    <span class="module-meta">projects/module-08-reliability-engineering</span>
+    <p class="goal">Goal: define and defend SLOs, manage error budgets, and prove resilience with chaos testing.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>SLI / SLO / SLA; error budgets and burn-rate alerting.</li>
+        <li>Capacity planning; resilience patterns (timeouts, retries with jitter, circuit breakers, bulkheads).</li>
+        <li>Incident management; chaos engineering principles.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Hit a 99.9% target</h4>
+        <p><strong>What:</strong> define a 99.9% availability target, load test, inject failures, and analyze
+           capacity. <strong>Why:</strong> reliability is an explicit, budgeted engineering goal, not a hope.
+           <strong>Deliverable:</strong> a reliability plan for a SaaS platform with SLOs, error budget policy,
+           and chaos results.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Site Reliability Engineering &amp; The SRE Workbook — Google.</li>
+        <li>Release It! — Michael Nygard.</li>
+        <li>Principles of Chaos Engineering (principlesofchaos.org).</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m9">
+    <h2>Module 9 — Observability</h2>
+    <span class="module-meta">projects/module-09-observability</span>
+    <p class="goal">Goal: build a full logs/metrics/traces stack and debug real incidents from signals alone.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>The three pillars: logs, metrics, traces; cardinality and cost.</li>
+        <li>OpenTelemetry (SDK, collector, OTLP); Prometheus, Grafana, Loki, Tempo.</li>
+        <li>Correlation across signals; exemplars; sampling strategies.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Instrument the whole stack</h4>
+        <p><strong>What:</strong> instrument FastAPI, Redis, Postgres, and Kafka; build dashboards; investigate a
+           latency spike, a DB bottleneck, and a queue backlog. <strong>Why:</strong> you cannot operate what you
+           cannot see. <strong>Deliverable:</strong> a complete observability stack and three incident writeups
+           solved from telemetry.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Observability Engineering — Majors, Fong-Jones, Miranda.</li>
+        <li>OpenTelemetry &amp; Grafana Labs documentation.</li>
+        <li>Google SRE Book — monitoring chapters.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m10">
+    <h2>Module 10 — Security Engineering</h2>
+    <span class="module-meta">projects/module-10-security-engineering</span>
+    <p class="goal">Goal: find and fix real vulnerabilities; secure auth, secrets, containers, and supply chain.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>OWASP Top 10; authentication vs authorization.</li>
+        <li>OAuth2 / OIDC / JWT; IAM; secrets management &amp; KMS.</li>
+        <li>Container security; supply-chain security (SBOM, signing, dependency scanning).</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Attack and harden an API</h4>
+        <p><strong>What:</strong> exploit a deliberately vulnerable service, then fix each vulnerability.
+           <strong>Why:</strong> Staff engineers own the threat model. <strong>Deliverable:</strong> a security
+           review of an API platform with findings, fixes, and a hardened deployment.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>OWASP Top 10 &amp; OWASP ASVS.</li>
+        <li>OAuth 2.0 / OIDC specs (RFC 6749, OpenID Connect Core).</li>
+        <li>"Container Security" — Liz Rice.</li>
+        <li>SLSA framework &amp; Sigstore docs.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m11">
+    <h2>Module 11 — Data Engineering for Backend Engineers</h2>
+    <span class="module-meta">projects/module-11-data-engineering</span>
+    <p class="goal">Goal: build a streaming-to-lakehouse pipeline with data contracts and quality checks.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>ETL vs ELT; batch vs streaming; lakehouse architecture.</li>
+        <li>Data contracts, data quality, schema enforcement.</li>
+        <li>Orchestration (Airflow, Dagster); engines (Spark, DuckDB); table formats (Iceberg, Delta Lake).</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — API to analytics</h4>
+        <p><strong>What:</strong> API &rarr; Kafka &rarr; object storage &rarr; Iceberg &rarr; analytics queries.
+           <strong>Why:</strong> backend systems are upstream of every analytics need. <strong>Deliverable:</strong>
+           a modern analytics platform with data contracts and quality gates.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Designing Data-Intensive Applications — Ch. 10.</li>
+        <li>Fundamentals of Data Engineering — Reis &amp; Housley.</li>
+        <li>Apache Iceberg &amp; Delta Lake documentation.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m12">
+    <h2>Module 12 — System Design</h2>
+    <span class="module-meta">projects/module-12-system-design</span>
+    <p class="goal">Goal: design large systems with diagrams, capacity estimates, and failure analysis.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>Monolith vs modular monolith vs microservices; when each wins.</li>
+        <li>Domain-Driven Design; hexagonal architecture; event-driven architecture.</li>
+        <li>Back-of-envelope capacity estimation; identifying bottlenecks.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Design five systems</h4>
+        <p><strong>What:</strong> design GitHub, Stripe, Uber, Netflix, and WhatsApp at architecture level.
+           <strong>Why:</strong> Staff interviews and Staff work are both design-dominant. <strong>Deliverable:</strong>
+           per-system architecture diagrams, tradeoff analysis, capacity estimates, and failure analysis.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Designing Data-Intensive Applications (whole book as reference).</li>
+        <li>System Design Interview Vol. 1 &amp; 2 — Alex Xu.</li>
+        <li>Domain-Driven Design — Eric Evans; Implementing DDD — Vaughn Vernon.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m13">
+    <h2>Module 13 — Platform Engineering</h2>
+    <span class="module-meta">projects/module-13-platform-engineering</span>
+    <p class="goal">Goal: build an internal developer platform with golden paths and self-service infra.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>Internal developer platforms; golden paths; cognitive-load reduction.</li>
+        <li>GitOps, ArgoCD, Backstage; self-service infrastructure patterns.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — service.yaml to running service</h4>
+        <p><strong>What:</strong> from a single <code>service.yaml</code>, auto-generate repository, CI/CD,
+           infrastructure, monitoring, and deployment. <strong>Why:</strong> platforms multiply every other
+           engineer's output. <strong>Deliverable:</strong> an internal platform that turns a manifest into a
+           production-ready service.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Team Topologies — Skelton &amp; Pais.</li>
+        <li>Backstage &amp; ArgoCD documentation.</li>
+        <li>CNCF Platforms white paper.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m14">
+    <h2>Module 14 — AI Infrastructure for Backend Engineers</h2>
+    <span class="module-meta">projects/module-14-ai-infrastructure</span>
+    <p class="goal">Goal: build and operate a production RAG/inference platform with evaluation and monitoring.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>LLM serving &amp; inference systems; GPU scheduling; batching.</li>
+        <li>RAG systems; vector databases; retrieval quality.</li>
+        <li>Agent architectures; MCP; AI observability &amp; evaluation systems.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Production RAG platform</h4>
+        <p><strong>What:</strong> FastAPI + Postgres + vector DB + evaluation framework + monitoring.
+           <strong>Why:</strong> AI infra is backend engineering with new failure modes (latency, cost,
+           non-determinism, eval). <strong>Deliverable:</strong> a production-grade AI platform with an eval
+           harness and cost/latency monitoring.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>Anthropic &amp; OpenAI engineering docs on RAG and agents.</li>
+        <li>"Building LLM applications for production" — Chip Huyen.</li>
+        <li>Model Context Protocol (MCP) specification.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="m15">
+    <h2>Module 15 — Staff Engineer Track</h2>
+    <span class="module-meta">projects/module-15-staff-engineer</span>
+    <p class="goal">Goal: operate at organizational scope — strategy, RFCs/ADRs, migrations, build-vs-buy, cost.</p>
+    <article>
+      <h4>Theory to read</h4>
+      <ul>
+        <li>Technical strategy; architecture reviews; RFC and ADR writing.</li>
+        <li>Organizational scaling; build vs buy; cost optimization; migration planning.</li>
+      </ul>
+      <div class="practice">
+        <h4>Practice project — Write the documents Staff engineers write</h4>
+        <p><strong>What:</strong> author RFCs, ADRs, and a migration plan; review architecture proposals and
+           challenge assumptions. <strong>Why:</strong> Staff impact is leverage through writing and review.
+           <strong>Deliverable:</strong> a portfolio of decision documents and a reviewed migration plan.</p>
+      </div>
+      <h4>Reading list</h4>
+      <ul class="reading">
+        <li>The Staff Engineer's Path — Tanya Reilly.</li>
+        <li>Staff Engineer — Will Larson.</li>
+        <li>"Writing an RFC" / ADR (Michael Nygard) references.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="capstone">
+    <h2>🏁 Final Capstone — Realistic Cloud Platform</h2>
+    <span class="module-meta">projects/module-16-capstone</span>
+    <p class="goal">Goal: integrate everything into one operated, documented, production-grade platform.</p>
+    <article>
+      <h4>Architecture</h4>
+<pre>Frontend
+  &rarr; API Gateway
+  &rarr; FastAPI Services
+  &rarr; Kafka
+  &rarr; Workers
+  &rarr; PostgreSQL + Redis + Object Storage
+  &rarr; Observability Stack
+  on Terraform + Kubernetes + CI/CD</pre>
+      <h4>Requirements</h4>
+      <ul>
+        <li>Load testing, monitoring, and alerts.</li>
+        <li>Security review and disaster-recovery plan.</li>
+        <li>Cost estimation and architecture documentation.</li>
+        <li>Runbooks and incident-response playbooks.</li>
+      </ul>
+      <div class="practice">
+        <h4>Deliverable</h4>
+        <p>A complete, deployable cloud platform with IaC, CI/CD, full observability, documented SLOs, DR plan,
+           cost model, and operational runbooks — defensible at a Staff-level architecture review.</p>
+      </div>
+    </article>
+  </section>
+
+</main>
+</div>
+
+<footer class="site">
+  <p>Backend Engineering &amp; Cloud Systems Trainer · iterative curriculum · last updated 2026-06-13</p>
+  <p>Theory lives here; practice lives in <code>/projects/module-XX-name/</code> (README · ACCEPTANCE · CLAUDE).</p>
+</footer>
+
+</body>
+</html>
